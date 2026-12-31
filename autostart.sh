@@ -11,5 +11,6 @@ add_program() {
 }
 
 ~/.fehbg
+add_program pipewire
 add_program picom
 add_program ~/.dwm/scripts/clock.sh
