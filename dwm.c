@@ -223,7 +223,6 @@ static void spawn(const Arg *arg);
 static void tag(const Arg *arg);
 static void tagmon(const Arg *arg);
 static void tile(Monitor *m);
-static void equal(Monitor *m);
 static void togglebar(const Arg *arg);
 static void togglefloating(const Arg *arg);
 static void togglefullscr(const Arg *arg);
@@ -2030,26 +2029,6 @@ tile(Monitor *m)
 			if (ty + HEIGHT(c) < m->wh)
 				ty += HEIGHT(c);
 		}
-}
-
-void
-equal(Monitor *m) {
-	int i, n, x = m->wx;
-	Client *c;
-
-	for (n = 0, c = nexttiled(m->clients); c; c = nexttiled(c->next))
-		n++;
-	if (n == 0)
-		return;
-
-	for (i = 0, c = nexttiled(m->clients); c; c = nexttiled(c->next), i++) {
-		int slotw = m->ww / n;
-		if (i == n - 1)
-			slotw += m->ww % n;
-
-		resize(c, x, m->wy, slotw - 2 * c->bw, m->wh - 2 * c->bw, 0);
-		x += slotw;
-	}
 }
 
 void
