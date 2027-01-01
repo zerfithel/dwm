@@ -14,7 +14,6 @@ static unsigned int snap      = 32;       /* snap pixel */
 static int showbar            = 1;        /* 0 means no bar */
 static int topbar             = 1;        /* 0 means bottom bar */
 static const char *fonts[]    = { "monospace:size=10" };
-static char dmenufont[]       = "monospace:size=10";
 static const char *colors[][3]      = {
 	/*               fg      bg      border   */
 	[SchemeNorm] = { NORMFG, NORMBG, NORMBORDER },
@@ -60,7 +59,7 @@ static const Layout layouts[] = {
 
 /* commands */
 static char dmenumon[8]; /* component of dmenucmd, manipulated in spawn() */
-static const char *dmenucmd[] = { "dmenu_run", "-m", dmenumon, "-fn", dmenufont, "-nb", NORMBG, "-nf", NORMFG, "-sb", SELBG, "-sf", SELFG, NULL };
+static const char *dmenucmd[] = { "dmenu_run", NULL };
 static const char *termcmd[]  = { "st", NULL };
 static const char *scrshotcmd[] = { "/bin/sh", "-c", "\"$HOME/.dwm/scripts/screenshot.sh\"", NULL };
 
@@ -144,11 +143,6 @@ static const Button buttons[] = {
 static const XResPref resources[] = {
 	/* name                type     address */
 	{ "dwm.font",          STRING,  &fonts[0] },
-	{ "dwm.font",          STRING,  &dmenucmd[4] },
-	{ "dwm.background",    STRING,  &dmenucmd[6] },
-	{ "dwm.foreground",    STRING,  &dmenucmd[8] },
-	{ "dwm.backgroundSel", STRING,  &dmenucmd[10] },
-	{ "dwm.foregroundSel", STRING,  &dmenucmd[12] },
 	{ "dwm.foreground",    STRING,  &colors[SchemeNorm][ColFg] },
 	{ "dwm.background",    STRING,  &colors[SchemeNorm][ColBg] },
 	{ "dwm.border",        STRING,  &colors[SchemeNorm][ColBorder] },
